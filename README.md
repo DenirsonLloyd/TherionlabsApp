@@ -1,28 +1,28 @@
-# 🎓 TherionLabs
+#  TherionLabs
 
 ### Aplicación móvil para el registro, seguimiento y administración de prospectos académicos
 
 Una solución móvil robusta desarrollada en Android que facilita la captura de contactos en terreno, la organización de intereses académicos, la persistencia local de datos y un módulo exclusivo de control y supervisión gerencial.
 
-## 📌 Descripción del proyecto
+##  Descripción del proyecto
 
 **TherionLabs** es una aplicación móvil desarrollada para Android orientada a optimizar el trabajo de captación en terreno y la gestión administrativa de prospectos interesados en una oferta académica. El sistema permite registrar datos personales y preferencias de estudio mediante flujos guiados, almacenar la información de forma segura en el dispositivo mediante una base de datos local y ofrecer un panel de control avanzado para administradores.
 
 El proyecto se desarrolla como parte de la asignatura **DSY1105 – Desarrollo de Aplicaciones Móviles**.
 
-## 🎯 Objetivo
+##  Objetivo
 
 Proveer una herramienta multiplataforma e intuitiva que permita a los captadores registrar prospectos rápidamente y a los administradores supervisar el rendimiento general, consultar bases de datos globales y configurar los parámetros del sistema de manera local.
 
-## ✨ Funcionalidades principales
+##  Funcionalidades principales
 
-- 🔐 **Control de acceso basado en roles:** separación estricta de credenciales y flujos de navegación entre usuarios captadores y administradores.
-- 📝 **Formulario de captación por pasos:** interfaz intuitiva para registrar datos de contacto y preferencias académicas.
-- 💾 **Persistencia local con Room:** almacenamiento seguro y consulta reactiva mediante bases de datos relacionales en el dispositivo.
-- 📋 **Listados maestros y estados:** visualización organizada de los prospectos capturados.
-- ⚙️ **Panel de administración general:** herramientas de supervisión, reportes y control de operaciones en terreno.
+-  **Control de acceso basado en roles:** separación estricta de credenciales y flujos de navegación entre usuarios captadores y administradores.
+-  **Formulario de captación por pasos:** interfaz intuitiva para registrar datos de contacto y preferencias académicas.
+-  **Persistencia local con Room:** almacenamiento seguro y consulta reactiva mediante bases de datos relacionales en el dispositivo.
+-  **Listados maestros y estados:** visualización organizada de los prospectos capturados.
+-  **Panel de administración general:** herramientas de supervisión, reportes y control de operaciones en terreno.
 
-## 🛠️ Tecnologías utilizadas
+##  Tecnologías utilizadas
 
 | **Tecnología** | **Uso** |
 |---|---|
@@ -35,7 +35,7 @@ Proveer una herramienta multiplataforma e intuitiva que permita a los captadores
 | **Gradle** | Gestión de dependencias y construcción de paquetes |
 | **Git & GitHub** | Control de versiones y colaboración en equipo |
 
-## 🧱 Estructura y explicación del proyecto
+##  Estructura y explicación del proyecto
 
 El código fuente del proyecto está organizado de manera modular bajo el paquete raíz `com.dsy1105.therionlabsapp`. A continuación se detalla cada componente:
 
@@ -80,7 +80,7 @@ TherionlabsApp/
 └── README.md                                  # Documentación del proyecto
 ```
 
-## 📱 Explicación detallada de las pantallas
+##  Explicación detallada de las pantallas
 
 La aplicación divide su experiencia de usuario en dos módulos principales, según el rol del usuario autenticado.
 
@@ -98,13 +98,13 @@ La aplicación divide su experiencia de usuario en dos módulos principales, seg
 - **`PanelAdministrativo` (`PanelAdministrativo.kt`):** centro de control que presenta tarjetas interactivas y accesos a funciones de gestión, reportes y parámetros de seguridad.
 - **`ListadoMaestroProspectos` (`ListadoMaestroProspectos.kt`):** muestra el conjunto de prospectos registrados por los distintos captadores, facilitando la revisión y el análisis de la campaña.
 
-## 🚀 Requisitos de ejecución
+##  Requisitos de ejecución
 
 - [Android Studio](https://developer.android.com/studio) (se recomienda una versión compatible con la configuración del proyecto).
 - Android SDK configurado según las versiones definidas en el proyecto.
 - Dispositivo Android o emulador compatible.
 
-## ▶️ Instalación y configuración
+##  Instalación y configuración
 
 1. **Clona el repositorio:**
 
@@ -119,7 +119,7 @@ La aplicación divide su experiencia de usuario en dos módulos principales, seg
 
 > **Nota:** reemplaza `URL_DEL_REPOSITORIO` por la URL real del repositorio de GitHub.
 
-## 🔑 Credenciales de acceso de demostración
+##  Credenciales de acceso de demostración
 
 Credenciales de ejemplo para probar los distintos roles:
 
@@ -134,12 +134,12 @@ Credenciales de ejemplo para probar los distintos roles:
 
 > **Importante:** estas credenciales son únicamente para demostración. No utilices contraseñas de ejemplo en un entorno real ni publiques credenciales reales en un repositorio público.
 
-## 👥 Integrantes del equipo
+##  Integrantes del equipo
 
 - **Denirson Moya**
 - **Juan Roldan**
 
-## 📚 Información académica
+##  Información académica
 
 - **Asignatura:** DSY1105 – Desarrollo de Aplicaciones Móviles
 - **Institución:** Duoc UC
