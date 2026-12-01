@@ -138,8 +138,6 @@ Credenciales de ejemplo para probar los distintos roles:
 
 - **Denirson Moya**
 - **Juan Roldan**
-- **Benjamin Catalan**
-- **Camilo Ambrosetti**
 
 ## 📚 Información académica
 
