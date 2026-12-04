@@ -136,9 +136,84 @@ sequenceDiagram
     App-->>Postulante: Muestra el resultado y estado
 ```
 
-> Nota: los diagramas describen la arquitectura y el flujo lógico del proyecto. La disponibilidad de las operaciones remotas depende de la conectividad y de que los microservicios estén activos.
 
-## 5. Estructura del proyecto
+
+## 5. Flujos de navegación
+
+Esta sección describe los recorridos principales que realizan los distintos perfiles dentro de **Tu Admisión**. Los diagramas resumen la navegación funcional entre las pantallas y las acciones documentadas en el proyecto.
+
+### 5.1 Flujo de acceso
+
+El usuario ingresa a la aplicación y puede acceder mediante su cuenta o dirigirse al registro para crear una nueva.
+
+```mermaid
+flowchart TD
+    A[Inicio de la aplicación] --> B[Acceso / Login]
+    B --> C{¿Tiene una cuenta?}
+    C -->|Sí| D[Ingresar credenciales]
+    C -->|No| E[Registro de usuario]
+    E --> D
+    D --> F[Acceso al módulo correspondiente]
+```
+
+### 5.2 Flujo del postulante
+
+El postulante accede a su panel para completar una solicitud académica, seleccionar una carrera y modalidad, adjuntar una fotografía y consultar el estado de su postulación.
+
+```mermaid
+flowchart TD
+    A[Login] --> B[Panel del estudiante]
+    B --> C[Formulario de postulación]
+    C --> D[Ingresar datos personales y académicos]
+    D --> E[Seleccionar carrera y modalidad]
+    E --> F[Adjuntar fotografía]
+    F --> G[Validar y enviar postulación]
+    G --> H[Consultar estado de la solicitud]
+    H --> B
+```
+
+### 5.3 Flujo de cuenta y consulta de feriados
+
+Desde el módulo del estudiante también se puede acceder a la información de la cuenta y a la consulta de feriados públicos de Chile.
+
+```mermaid
+flowchart TD
+    A[Panel del estudiante] --> B[Mi cuenta]
+    B --> C[Consultar información de la cuenta]
+    C --> A
+    A --> D[Feriados]
+    D --> E[Consultar feriados de Chile]
+    E --> A
+```
+
+### 5.4 Flujo de captación de prospectos
+
+El personal de captación utiliza el formulario correspondiente para registrar los antecedentes de un potencial postulante.
+
+```mermaid
+flowchart TD
+    A[Acceso al módulo de captación] --> B[Registro de captador]
+    B --> C[Formulario de prospecto]
+    C --> D[Ingresar datos del potencial postulante]
+    D --> E[Validar y guardar información]
+    E --> F[Registro disponible para consulta administrativa]
+```
+
+### 5.5 Flujo administrativo
+
+El administrador accede al panel para consultar usuarios y postulaciones, revisar los registros disponibles, actualizar estados y exportar información.
+
+```mermaid
+flowchart TD
+    A[Acceso administrador] --> B[Panel administrativo]
+    B --> C[Consultar usuarios y prospectos]
+    B --> D[Consultar postulaciones]
+    D --> E[Revisar solicitud]
+    E --> F[Actualizar estado]
+    B --> G[Exportar registros a CSV]
+```
+
+## 6. Estructura del proyecto
 
 La siguiente estructura resume los directorios y archivos principales del repositorio. Se omiten carpetas generadas automáticamente por Gradle y Android Studio, como `.gradle/` y `build/`.
 
@@ -265,7 +340,7 @@ TherionlabsApp-master/
 
 Cada microservicio separa sus responsabilidades en `controller`, `model` y `repository`.
 
-## 6. Tecnologías y herramientas
+## 7. Tecnologías y herramientas
 
 | Tecnología | Uso en el proyecto |
 |---|---|
@@ -285,7 +360,7 @@ Cada microservicio separa sus responsabilidades en `controller`, `model` y `repo
 | JaCoCo | Generación y verificación de cobertura de pruebas. |
 | AWS EC2 | Entorno de despliegue de los microservicios. |
 
-## 7. Endpoints de los microservicios
+## 8. Endpoints de los microservicios
 
 Las siguientes direcciones corresponden a las configuradas actualmente en `ApiCliente.kt`.
 
@@ -325,7 +400,7 @@ Se utiliza para consultar los feriados públicos de Chile según el año solicit
 GET https://date.nager.at/api/v3/PublicHolidays/{anio}/CL
 ```
 
-## 8. Almacenamiento de datos
+## 9. Almacenamiento de datos
 
 El proyecto utiliza dos niveles de persistencia:
 
@@ -341,7 +416,7 @@ Configuración de los servicios:
 
 El microservicio de postulaciones guarda las fotografías en el directorio `./datos/fotos`.
 
-## 9. Requisitos previos
+## 10. Requisitos previos
 
 Para trabajar con el proyecto se requiere:
 
@@ -354,7 +429,7 @@ Para trabajar con el proyecto se requiere:
 
 La configuración Android del proyecto declara `minSdk 24`, `targetSdk 37` y `compileSdk 37` (minor API level 1).
 
-## 10. Pasos para ejecutar el proyecto
+## 11. Pasos para ejecutar el proyecto
 
 ### 10.1 Aplicación Android
 
@@ -416,9 +491,8 @@ mvn clean package
 java -jar target/postulaciones-service-1.0.0.jar
 ```
 
-> Importante: las direcciones IP públicas pueden cambiar y los servicios deben estar desplegados y accesibles para que la aplicación pueda conectarse. No publiques credenciales, llaves privadas ni archivos `.jks` en el repositorio.
 
-## 11. Pruebas y cobertura
+## 12. Pruebas y cobertura
 
 El repositorio incluye pruebas unitarias para componentes de la aplicación Android y pruebas para los controladores de ambos microservicios.
 
@@ -457,7 +531,7 @@ El reporte HTML se genera en:
 
 El proyecto también define la tarea `verificar80Logica`, que comprueba una cobertura mínima de instrucciones del 80 % para las clases de lógica configuradas. Consulta `PRUEBAS_Y_DIAGNOSTICO.md` para información complementaria.
 
-## 12. Generación del APK firmado
+## 13. Generación del APK firmado
 
 Para generar una versión de distribución desde Android Studio:
 
@@ -484,13 +558,12 @@ Guarda las imágenes en `docs/images/` con estos nombres para que se visualicen 
 
 ![APK generado](docs/images/apkYjson.jpeg)
 
-> El archivo `.jks` contiene material privado de firma. No debe subirse a GitHub ni compartirse públicamente. Guarda una copia segura y protege sus contraseñas.
 
-## 13. Documentación complementaria
+## 14. Documentación complementaria
 
 - `PRUEBAS_Y_DIAGNOSTICO.md`: contiene información adicional para ejecutar pruebas y revisar aspectos de diagnóstico del proyecto.
 
-## 14. Estado y alcance
+## 15. Estado y alcance
 
 Este repositorio contiene el código de la aplicación Android, los dos microservicios Spring Boot y las pruebas automatizadas incluidas en el proyecto. La ejecución completa requiere configurar correctamente el entorno Android, las dependencias Java/Maven, la conectividad y las direcciones de los servicios.
 
