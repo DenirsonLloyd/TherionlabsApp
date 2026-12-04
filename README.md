@@ -13,7 +13,7 @@ El proyecto integra una aplicación Android, almacenamiento local, dos microserv
 | Nombre | TherionLabs – Tu Admisión |
 | Tipo | Aplicación móvil Android |
 | Asignatura | DSY1105 – Desarrollo de Aplicaciones Móviles |
-| Integrantes | Juan Roldan y Denirson Lloyd |
+| Integrantes | Juan Roldan y Denirson Moya |
 | Lenguaje Android | Kotlin |
 | Interfaz | Jetpack Compose y Material 3 |
 | Backend | Java y Spring Boot |
