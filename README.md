@@ -497,4 +497,4 @@ Este repositorio contiene el código de la aplicación Android, los dos microser
 ---
 
 **TherionLabs – Tu Admisión**  
-Proyecto desarrollado por Juan Roldan y Denirson Lloyd.
+Proyecto desarrollado por Juan Roldan y Denirson Moya.
